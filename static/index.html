@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>media-pipeline — HLS player</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    video { width: 100%; background: #000; }
+    #log { font: 12px monospace; background: #f4f4f4; padding: .5rem; height: 160px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>HLS-потік: <code>/hls/playlist.m3u8</code></h1>
+  <video id="video" controls muted playsinline></video>
+  <h3>Завантажені сегменти</h3>
+  <div id="log"></div>
+  <script>
+    const src = '/hls/playlist.m3u8';
+    const video = document.getElementById('video');
+    const logEl = document.getElementById('log');
+    const log = (m) => { logEl.textContent += new Date().toLocaleTimeString() + '  ' + m + '\n'; logEl.scrollTop = logEl.scrollHeight; };
+
+    if (window.Hls && Hls.isSupported()) {
+      const hls = new Hls();
+      hls.on(Hls.Events.MANIFEST_PARSED, (_, d) => log('Manifest parsed, levels: ' + d.levels.length));
+      hls.on(Hls.Events.FRAG_LOADED, (_, d) => log('Loaded ' + d.frag.url.split('/').pop()));
+      hls.on(Hls.Events.ERROR, (_, d) => log('ERROR: ' + d.type + ' / ' + d.details));
+      hls.loadSource(src);
+      hls.attachMedia(video);
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = src; // нативна підтримка HLS (Safari)
+      log('Native HLS playback');
+    } else {
+      log('HLS не підтримується цим браузером');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+2026/12/04 10:44:11 [PRODUCER] Connecting to RabbitMQ at amqp://guest:guest@localhost:5672/...
+2026/12/04 10:44:11 [PRODUCER] Published task ID=fdbcdd12-7208-40c4-8fdd-bcb28c7b0634 Filename="keynote.mp4" Res="1080p" (confirmed)
+2026/12/04 10:44:11 [PRODUCER] Published task ID=bf8b82d7-6fbb-4431-b1d2-2fb20cfe29b3 Filename="intro.mov" Res="720p" (confirmed)
+2026/12/04 10:44:11 [PRODUCER] Published task ID=4ed86d3a-b36c-46de-adb9-4964b732df85 Filename="lecture.mkv" Res="480p" (confirmed)
+2026/12/04 10:44:11 [PRODUCER] Published task ID=56a294eb-fe7f-424c-bce6-4cd65bee75ec Filename="trailer.mp4" Res="360p" (confirmed)
+2026/12/04 10:44:11 [PRODUCER] Published task ID=41801560-082f-4477-afe1-abffcc156077 Filename="retro.avi" Res="8K-ultra" [unsupported resolution] (confirmed)
+2026/12/04 10:44:11 [PRODUCER] Published task ID=bad-task-0fa15970 [malformed JSON payload] (confirmed)
+2026/12/04 10:44:11 [PRODUCER] Done: 6 message(s) published to queue "video_tasks"

@@ -1,0 +1,15 @@
+2026/12/04 10:44:09 [WORKER] Connecting to RabbitMQ at amqp://guest:guest@localhost:5672/...
+2026/12/04 10:44:09 [WORKER] Successfully connected. Declaring queues and DLX binding...
+2026/12/04 10:44:09 [WORKER] Starting Worker Pool with 3 concurrent goroutines (QoS Prefetch=3)...
+2026/12/04 10:44:11 [WORKER-1] Received task ID=fdbcdd12-7208-40c4-8fdd-bcb28c7b0634 Filename="keynote.mp4" Res="1080p"
+2026/12/04 10:44:11 [WORKER-3] Received task ID=bf8b82d7-6fbb-4431-b1d2-2fb20cfe29b3 Filename="intro.mov" Res="720p"
+2026/12/04 10:44:11 [WORKER-2] Received task ID=4ed86d3a-b36c-46de-adb9-4964b732df85 Filename="lecture.mkv" Res="480p"
+2026/12/04 10:44:12 [WORKER-1] [DONE] Task ID=fdbcdd12-7208-40c4-8fdd-bcb28c7b0634 processed successfully -> Sending ACK
+2026/12/04 10:44:12 [WORKER-1] Received task ID=56a294eb-fe7f-424c-bce6-4cd65bee75ec Filename="trailer.mp4" Res="360p"
+2026/12/04 10:44:12 [WORKER-3] [DONE] Task ID=bf8b82d7-6fbb-4431-b1d2-2fb20cfe29b3 processed successfully -> Sending ACK
+2026/12/04 10:44:12 [WORKER-3] Received task ID=41801560-082f-4477-afe1-abffcc156077 Filename="retro.avi" Res="8K-ultra"
+2026/12/04 10:44:12 [WORKER-3] [ERROR] Validation failed: unsupported resolution: "8K-ultra" -> Sending NACK (requeue=false) to DLX
+2026/12/04 10:44:12 [WORKER-2] [DONE] Task ID=4ed86d3a-b36c-46de-adb9-4964b732df85 processed successfully -> Sending ACK
+2026/12/04 10:44:12 [WORKER-3] Received task ID=bad-task-0fa15970 (Malformed payload detected)
+2026/12/04 10:44:12 [WORKER-3] [ERROR] Unmarshaling failed: unexpected end of JSON input -> Sending NACK (requeue=false) to DLX
+2026/12/04 10:44:13 [WORKER-1] [DONE] Task ID=56a294eb-fe7f-424c-bce6-4cd65bee75ec processed successfully -> Sending ACK
